@@ -1,0 +1,9 @@
+*.exe
+/src/ranking_engine
+/src/ranking_engine.exe
+social-feed
+social-feed.exe
+node_modules/
+.DS_Store
+
+/uploads/

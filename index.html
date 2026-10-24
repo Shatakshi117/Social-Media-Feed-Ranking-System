@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A demo social media feed ranking interface using likes, recency, and author relevance.">
+  <title>Vibely — Social Feed</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#top" aria-label="Vibely home"><span class="brand-mark">V</span><span>Vibely<span class="brand-dot">.</span></span></a>
+      <div class="side-label">YOUR SPACE</div>
+      <nav class="nav-list" aria-label="Main navigation">
+        <a class="nav-item active" href="#feed"><span class="nav-icon">⌂</span> Feed <span class="nav-count" id="post-count">6</span></a>
+        <a class="nav-item" href="#ranking-info"><span class="nav-icon">↕</span> Ranking</a>
+        <a class="nav-item" href="#compose"><span class="nav-icon">＋</span> Write a post</a>
+      </nav>
+      <div class="sidebar-note">
+        <div class="note-icon">↕</div>
+        <strong>Try the ranking</strong>
+        <p>Switch the feed order and see what moves up.</p>
+        <a href="#ranking-info">Compare modes <span>→</span></a>
+      </div>
+      <div class="sidebar-profile"><div class="avatar avatar-purple">You</div><div class="profile-copy"><strong>Demo account</strong><span>Running locally</span></div><span class="status-dot"></span></div>
+    </aside>
+
+    <main class="main-content" id="top">
+      <header class="topbar">
+        <div><div class="eyebrow">A SMALL SOCIAL FEED DEMO</div><h1>Your feed</h1></div>
+        <div class="topbar-actions"><span class="live-pill"><span></span> Local demo</span><button class="primary-button" id="jump-compose">＋ <span>Create post</span></button></div>
+      </header>
+
+      <section class="welcome-panel">
+        <div class="welcome-copy"><div class="welcome-tag">FEED CONTROLS</div><h2>What should show up<br><em>at the top?</em></h2><p>This demo ranks posts by likes and freshness. Change the mix, then compare the results below.</p><a href="#ranking-info" class="text-link">Adjust ranking <span>↓</span></a></div>
+        <div class="welcome-art" aria-hidden="true"><div class="art-note"><span class="art-note-number">01</span><div><strong>Engagement</strong><span>How people respond</span></div></div><div class="art-note"><span class="art-note-number">02</span><div><strong>Freshness</strong><span>How recently it was posted</span></div></div><div class="art-rule"></div><span class="art-caption">Two signals. One ranked feed.</span></div>
+      </section>
+
+      <section class="ranking-panel" id="ranking-info">
+        <div class="section-heading"><div><div class="eyebrow">01 / RANKING</div><h2>Choose a ranking mode</h2></div><span class="section-hint">The C engine recalculates the feed</span></div>
+        <div class="strategy-grid" role="group" aria-label="Feed ranking strategy">
+          <button class="strategy-card" data-strategy="likes" aria-pressed="false"><span class="strategy-icon icon-heart">♥</span><span class="strategy-text"><strong>Popular</strong><small>Likes matter more</small></span><span class="strategy-radio"></span></button>
+          <button class="strategy-card" data-strategy="recent" aria-pressed="false"><span class="strategy-icon icon-clock">◷</span><span class="strategy-text"><strong>Recent</strong><small>Newer posts matter more</small></span><span class="strategy-radio"></span></button>
+          <button class="strategy-card selected" data-strategy="balanced" aria-pressed="true"><span class="strategy-icon icon-balance">◈</span><span class="strategy-text"><strong>Balanced</strong><small>A mix of both signals</small></span><span class="strategy-radio"></span></button>
+        </div>
+        <div class="formula-strip"><span class="formula-icon">ƒx</span><div><strong>Ranking score</strong><span id="formula-description">A balanced mix of engagement and freshness, with a small boost for your own posts.</span></div><span class="formula-chip" id="weights-chip">Likes 5 · Recency 5</span></div>
+      </section>
+
+      <div class="feed-layout" id="feed">
+        <section class="feed-column">
+          <div class="feed-toolbar"><div><div class="eyebrow">02 / THE FEED</div><h2>Posts <span class="feed-count" id="visible-count">6 posts</span></h2></div><label class="sort-select-label">Sort <select id="sort-select" aria-label="Sort posts"><option value="rank">Ranked feed</option><option value="recent">Newest first</option><option value="likes">Most liked</option></select></label></div>
+          <div id="feed-list" class="feed-list" aria-live="polite"></div>
+          <p class="demo-disclaimer">Demo posts are sample data. Changes stay in this browser session.</p>
+        </section>
+
+        <aside class="right-column">
+          <section class="side-card compose-card" id="compose"><div class="card-heading"><div><div class="eyebrow">03 / CONTRIBUTE</div><h3>Write a post</h3></div><span class="compose-icon">✎</span></div><form id="post-form"><label for="author-select">Posting as</label><select id="author-select"><option value="1">Aarav</option><option value="2">Mira</option><option value="3">Kabir</option><option value="4">You</option></select><label for="post-content">What's on your mind?</label><textarea id="post-content" maxlength="127" rows="4" placeholder="What’s on your mind?" required></textarea><label class="image-upload-label" for="post-image">Add a photo <span>Optional · JPG, PNG, WebP or GIF · up to 2 MB</span></label><input id="post-image" class="image-input" type="file" accept="image/jpeg,image/png,image/webp,image/gif"><div id="image-preview-wrap" class="image-preview-wrap" hidden><img id="image-preview" alt="Selected image preview"><button type="button" id="remove-image" class="remove-image">Remove photo</button></div><div class="form-footer"><span id="char-count">0 / 127</span><button class="primary-button" type="submit">Publish <span>→</span></button></div><p class="form-message" id="form-message" role="status"></p></form></section>
+          <section class="side-card stats-card"><div class="card-heading"><div><div class="eyebrow">LIVE COUNTS</div><h3>Feed activity</h3></div><span class="stats-icon">⌁</span></div><div class="stats-grid"><div><span class="stat-value" id="stat-posts">6</span><span class="stat-label">Total posts</span></div><div><span class="stat-value" id="stat-likes">190</span><span class="stat-label">Total likes</span></div><div><span class="stat-value" id="stat-authors">4</span><span class="stat-label">Creators</span></div></div><div class="activity-caption"><span class="activity-dot"></span> Updates instantly as you interact</div></section>
+          <section class="tip-card"><span class="tip-spark">✦</span><div><strong>Try this</strong><p>Like a post, then switch modes. Watch how the order changes.</p></div></section>
+        </aside>
+      </div>
+      <footer class="footer"><span>Vibely · Social feed ranking demo</span><span>Built with HTML, CSS & JavaScript <span class="footer-heart">♥</span></span></footer>
+    </main>
+  </div>
+  <template id="post-template"><article class="post-card"><div class="post-top"><div class="post-author"><div class="avatar author-avatar"></div><div><strong class="author-name"></strong><span class="post-time"></span></div></div><span class="rank-badge"></span></div><p class="post-content"></p><img class="post-image" alt="Image attached to post" hidden><div class="post-tags"></div><div class="post-actions"><button class="like-button" type="button" aria-label="Like post"><span>♡</span> <b class="like-count"></b></button><span class="post-id"></span><div class="score-detail"><span>RANK SCORE</span><strong class="post-score"></strong></div></div></article></template>
+  <script src="app.js"></script>
+</body>
+</html>
